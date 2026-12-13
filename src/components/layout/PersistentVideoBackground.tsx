@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 /**
  * Persistent full-viewport background video mounted at the root layout.
  * Plays car-transforms.mp4 continuously across all route transitions without reloading.
+ * Respects document.hidden and prefers-reduced-motion for zero runtime stutter.
  */
 export function PersistentVideoBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -16,32 +17,31 @@ export function PersistentVideoBackground() {
     const video = videoRef.current;
     if (!video) return;
 
-    const tryPlay = () => {
-      if (!document.hidden) {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const syncPlayback = () => {
+      if (document.hidden || motionQuery.matches) {
+        video.pause();
+      } else {
         video.play().catch(() => {});
       }
     };
 
-    tryPlay();
+    syncPlayback();
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        video.pause();
-      } else {
-        tryPlay();
-      }
-    };
+    document.addEventListener("visibilitychange", syncPlayback);
+    motionQuery.addEventListener("change", syncPlayback);
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      motionQuery.removeEventListener("change", syncPlayback);
     };
   }, []);
 
   return (
     <div
       className="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none bg-[#050508]"
-      style={{ transform: "translate3d(0, 0, 0)" }}
+      style={{ transform: "translateZ(0)" }}
       aria-hidden="true"
     >
       <video
@@ -50,10 +50,10 @@ export function PersistentVideoBackground() {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         poster="/cinematic-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover will-change-transform scale-[1.02]"
-        style={{ transform: "translate3d(0, 0, 0)" }}
+        style={{ transform: "translateZ(0)" }}
       >
         <source src="/car-transforms.mp4" type="video/mp4" />
       </video>
@@ -61,7 +61,6 @@ export function PersistentVideoBackground() {
       {/* Route-aware contrast & obsidian glass treatment */}
       {isHome ? (
         <>
-          {/* Deep high-contrast hero vignette for crisp white + magenta headline pop */}
           <div className="absolute inset-0 bg-[#050508]/75 transition-opacity duration-500" />
           <div
             className="absolute inset-0"
@@ -74,7 +73,6 @@ export function PersistentVideoBackground() {
         </>
       ) : (
         <>
-          {/* Heavier frosted dark-obsidian glass layer for inner workspaces */}
           <div className="absolute inset-0 bg-[#07080D]/88 backdrop-blur-2xl transition-all duration-500" />
           <div
             className="absolute inset-0"
@@ -86,7 +84,7 @@ export function PersistentVideoBackground() {
         </>
       )}
 
-      {/* Subtle atmospheric noise/grid sheen */}
+      {/* Subtle atmospheric grid sheen */}
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{

@@ -247,6 +247,123 @@ export const RESUME_PRESETS: ResumePreset[] = [
       { label: "ATS Structural Parsing", score: 93, note: "High keyword density" },
     ],
   },
+  {
+    id: "pm-saas",
+    label: "Product Manager (AI SaaS)",
+    targetRole: "Associate Product Manager — Growth & AI Workflows",
+    company: "Tier-1 SaaS / PLG",
+    candidateName: "Ananya Kapoor · MBA / B.Tech '26",
+    headline: "Product Strategy · A/B Experimentation · PLG Activation & Retention",
+    matchScore: 90,
+    skills: [
+      { name: "Product Roadmap", category: "Infra & Scale", confidence: 94, matched: true },
+      { name: "A/B Experimentation", category: "Evals", confidence: 92, matched: true },
+      { name: "North Star Metrics", category: "Evals", confidence: 89, matched: true },
+      { name: "Go-To-Market (GTM)", category: "AI Stack", confidence: 87, matched: true },
+      { name: "SQL Funnel Telemetry", category: "Core Systems", confidence: 85, matched: true },
+    ],
+    missingKeywords: [
+      {
+        keyword: "Pricing & Packaging",
+        impactDelta: 4,
+        latexInjection:
+          "\\resumeItem{Redesigned usage-based \\textbf{Pricing \\& Packaging} tiers across 12k accounts, expanding net dollar retention by +11\\%.}",
+      },
+      {
+        keyword: "PRD & Specs",
+        impactDelta: 3,
+        latexInjection:
+          "\\resumeItem{Authored technical \\textbf{PRD \\& Specs} for AI copilot onboarding, cutting engineering discovery cycles by 35\\%.}",
+      },
+    ],
+    resumeLines: [
+      {
+        section: "EXPERIENCE · PRODUCT INTERN, FINTECH PLG",
+        text: "Owned Product Roadmap and A/B Experimentation across onboarding funnel, lifting Day-14 retention by +19% and driving $1.2M incremental ARR.",
+        highlightedSkills: ["Product Roadmap", "A/B Experimentation"],
+      },
+      {
+        section: "GROWTH · ACTIVATION TELEMETRY",
+        text: "Built SQL Funnel Telemetry cohorts tracking North Star Metrics and Go-To-Market (GTM) launch readiness across 3 product squads.",
+        highlightedSkills: ["SQL Funnel Telemetry", "North Star Metrics", "Go-To-Market (GTM)"],
+      },
+    ],
+    jdTitle: "Product Manager — AI Productivity & Growth",
+    jdSummary:
+      "Seeking a data-driven Product Manager to own the Product Roadmap, write crisp PRD & Specs, run A/B Experimentation, optimize North Star Metrics, lead Go-To-Market (GTM) launches, and iterate on Pricing & Packaging.",
+    latexRewrites: [
+      {
+        before: "Worked with engineers on new onboarding flow and user interviews.",
+        latex:
+          "\\resumeItem{Spearheaded self-serve onboarding overhaul via \\textbf{A/B Experimentation} and \\textbf{SQL Funnel Telemetry}, lifting activation +19\\% (\\$1.2M ARR).}",
+        gain: "+15% PM Signal",
+      },
+    ],
+    criteria: [
+      { label: "Product Sense & Strategy", score: 92, note: "Clear roadmap & funnel ownership" },
+      { label: "Experimentation & Metrics Rigor", score: 90, note: "Strong A/B & SQL proof" },
+      { label: "Cross-Functional Execution", score: 89, note: "3 squads shipped on time" },
+      { label: "Customer & GTM Impact", score: 88, note: "$1.2M ARR quantified" },
+    ],
+  },
+  {
+    id: "finance-strategy",
+    label: "Finance & Strategy",
+    targetRole: "Investment Banking / Corporate Strategy Analyst",
+    company: "Bulge Bracket / MBB Tier",
+    candidateName: "Kabir Malhotra · Economics & Finance '26",
+    headline: "DCF & LBO Valuation · M&A Due Diligence · Capital Allocation",
+    matchScore: 88,
+    skills: [
+      { name: "DCF & LBO Modeling", category: "Core Systems", confidence: 95, matched: true },
+      { name: "M&A Due Diligence", category: "Infra & Scale", confidence: 90, matched: true },
+      { name: "EBITDA & P&L Ownership", category: "Evals", confidence: 88, matched: true },
+      { name: "Market Sizing", category: "AI Stack", confidence: 86, matched: true },
+    ],
+    missingKeywords: [
+      {
+        keyword: "GAAP / IFRS",
+        impactDelta: 4,
+        latexInjection:
+          "\\resumeItem{Reconciled cross-border \\textbf{GAAP / IFRS} revenue recognition schedules during \\$310M tech buyout diligence.}",
+      },
+      {
+        keyword: "Sensitivity Analysis",
+        impactDelta: 3,
+        latexInjection:
+          "\\resumeItem{Built Monte Carlo \\textbf{Sensitivity Analysis} tables across WACC and terminal EBITDA multiples for IC memo.}",
+      },
+    ],
+    resumeLines: [
+      {
+        section: "INTERNSHIP · TMT INVESTMENT BANKING",
+        text: "Constructed 3-statement DCF & LBO Modeling and M&A Due Diligence workbooks for $420M software carve-out.",
+        highlightedSkills: ["DCF & LBO Modeling", "M&A Due Diligence"],
+      },
+      {
+        section: "PORTFOLIO · CORPORATE FP&A",
+        text: "Performed bottom-up Market Sizing and quarterly EBITDA & P&L Ownership reviews identifying $14M working-capital savings.",
+        highlightedSkills: ["Market Sizing", "EBITDA & P&L Ownership"],
+      },
+    ],
+    jdTitle: "Financial Analyst — M&A & Corporate Strategy",
+    jdSummary:
+      "Hiring an analytical Finance & Strategy Analyst skilled in DCF & LBO Modeling, M&A Due Diligence, GAAP / IFRS accounting, Sensitivity Analysis, Market Sizing, and executive EBITDA & P&L Ownership.",
+    latexRewrites: [
+      {
+        before: "Built Excel models for M&A deal evaluations and client decks.",
+        latex:
+          "\\resumeItem{Built 3-statement \\textbf{DCF \\& LBO} and \\textbf{Sensitivity Analysis} models for \\$420M SaaS carve-out, surfacing \\$14M in synergies.}",
+        gain: "+16% Finance Signal",
+      },
+    ],
+    criteria: [
+      { label: "Financial Modeling & Valuation", score: 94, note: "Strong DCF/LBO deal exposure" },
+      { label: "Commercial & Strategic Rigor", score: 89, note: "Clear carve-out thesis" },
+      { label: "Quantified P&L / Deal Impact", score: 91, note: "$420M deal & $14M savings" },
+      { label: "Executive Clarity & Structure", score: 87, note: "Add GAAP/IFRS specificity" },
+    ],
+  },
 ];
 
 export interface InterviewPersona {
