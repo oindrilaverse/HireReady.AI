@@ -21,7 +21,9 @@ export async function updateSession(request: NextRequest) {
     '/scan-history',
   ];
 
-  const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
+  const isProtectedRoute = protectedRoutes.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
   const isAuthRoute = pathname === '/login' || pathname === '/signup';
 
   // Optimization 1: Bypassing public landing pages, assets, and metadata crawlers
